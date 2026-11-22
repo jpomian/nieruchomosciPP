@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+danadomu.*
 
 # debug
 npm-debug.log*

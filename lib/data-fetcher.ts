@@ -81,7 +81,7 @@ export async function extractScriptContent(html: string): Promise<string | null>
       // Get other data
       const targetData = jsonContent.props.pageProps.ad.target || {}
       const characteristics = jsonContent.props.pageProps.ad.characteristics || []
-      const images = jsonContent.props.pageProps.ad.images || []
+      const images = jsonContent?.props?.pageProps?.ad?.images || []
       const description = jsonContent.props.pageProps.ad.description || ""
 
       // Create merged object with proper typing

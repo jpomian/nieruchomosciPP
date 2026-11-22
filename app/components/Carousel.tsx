@@ -40,15 +40,9 @@ export default function CompactList() {
           const metadata = await htmlResponse.json();
 
           const images = metadata.images || [];
-          const randomImage = images.length > 0 
-            ? images[Math.floor(Math.random() * images.length)]
-            : null;
+
             
-          const firstImage = randomImage?.large ||
-            randomImage?.medium ||
-            randomImage?.small ||
-            randomImage?.thumbnail ||
-            "/default-image.jpg";
+          const firstImage = images[0]?.url || "/default-image.jpg";
 
           return {
             title: metadata.title,

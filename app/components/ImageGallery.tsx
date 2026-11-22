@@ -5,10 +5,8 @@ import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
 interface ImageProps {
-  thumbnail: string
-  small: string
-  medium: string
-  large: string
+  thumbnail: string,
+  url: string
 }
 
 interface ImageGalleryProps {
@@ -30,7 +28,7 @@ export default function ImageGallery({ images }: ImageGalleryProps) {
     <div className="relative mb-8">
       <div className="overflow-hidden rounded-lg shadow-lg">
         <Image
-          src={images[currentIndex]?.large || "/placeholder.svg"}
+          src={images[currentIndex]?.url || "/placeholder.svg"}
           alt={`Property image ${currentIndex + 1}`}
           width={800}
           height={600}
