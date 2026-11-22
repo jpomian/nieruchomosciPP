@@ -34,7 +34,7 @@ export default function Form() {
     setError("");
 
     if (!formData.email) {
-      setError("Proszę podać e-mail, abym mogła się z Tobą skontakować!");
+      setError("Proszę podać e-mail, abyśmy mogli się z Tobą skontakować!");
       return;
     }
 
@@ -101,7 +101,7 @@ export default function Form() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="px-4 py-2 bg-green-700 transition duration-300 text-white rounded hover:bg-green-600/70 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 py-2 bg-green-600 transition duration-300 text-white rounded hover:bg-green-500/75 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {status === "sending" ? "Wysyłanie..." : "Wyślij"}
       </button>

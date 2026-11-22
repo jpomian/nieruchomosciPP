@@ -1,7 +1,7 @@
 import React from 'react'
 import { Card } from "@/app/components/ui/card"
 import Link from "next/link"
-import { Instagram } from "lucide-react"
+import { StarHalf } from "lucide-react"
 
 
 function ActionCall() {
@@ -22,7 +22,7 @@ function ActionCall() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-pink-500 to-purple-500 px-6 py-2 text-sm font-medium text-white transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:ring-offset-2"
             >
-              <Instagram className="mr-2 h-5 w-5" />
+              <StarHalf className="mr-2 h-6 w-6" />
               Nieruchomości pod Parasolem
             </Link>
           </div>
