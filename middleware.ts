@@ -19,5 +19,5 @@ export function middleware(request: NextRequest) {
 
 // Configure middleware to only run on panel routes
 export const config = {
-  matcher: '/panel/:path*',
+  matcher: ['/panel/:path*', '/admin/:path*'],
 };

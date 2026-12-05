@@ -29,7 +29,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleScrollUpdate = () => {
       const scrollPosition = window.scrollY
-      const sections = ["zespol", "faq", "cennik", "oferty"]
+      const sections = ["zespol", "faq", "cennik", "oferty", "blog"]
 
       for (const section of sections) {
         const element = document.getElementById(section)
@@ -94,6 +94,13 @@ export default function Navbar() {
                 className={`anchor ${activeLink === "oferty" ? "text-[#028965]" : ""}`}
               >
                 Oferty
+              </Link>
+              <Link
+                href="#blog"
+                onClick={(e) => handleScroll(e, "blog")}
+                className={`anchor ${activeLink === "blog" ? "text-[#028965]" : ""}`}
+              >
+                Artykuły
               </Link>
 
               <button className="primary-button px-5 py-2" onClick={() => { router.push('/kontakt') }}>Skontaktuj się</button>
