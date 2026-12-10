@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getPosts } from "@/lib/db/posts";
 import { renderMarkdown } from "@/lib/markdown";
 import { slugify } from "@/lib/slug";
+import { formatDate, isRecent } from "@/lib/date";
 import Image from "next/image";
 
 export const dynamic = "force-dynamic";
@@ -44,11 +45,14 @@ export default async function BlogPostPage({ params }: Props) {
 
           <div className="post-card-body">
             <div className="post-card-meta">
-              <span
-                className={`post-card-badge ${post.published ? "published" : "draft"}`}
-              >
-                {post.published ? "Nowy" : "Wersja robocza"}
-              </span>
+              {(!post.published || isRecent(post.createdAt)) && (
+                <span
+                  className={`post-card-badge ${post.published ? "published" : "draft"}`}
+                >
+                  {post.published ? "Nowy" : "Wersja robocza"}
+                </span>
+              )}
+              <span>{formatDate(post.createdAt)}</span>
               <span className="flex flex-row justify-start">
                 <Image
                   src={"/placeholder-user.jpg"}

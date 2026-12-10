@@ -96,9 +96,7 @@ export default function Navbar() {
                 Oferty
               </Link>
               <Link
-                href="#blog"
-                onClick={(e) => handleScroll(e, "blog")}
-                className={`anchor ${activeLink === "blog" ? "text-[#028965]" : ""}`}
+                href="/blog"
               >
                 Artykuły
               </Link>
