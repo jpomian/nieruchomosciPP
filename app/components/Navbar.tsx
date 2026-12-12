@@ -98,7 +98,7 @@ export default function Navbar() {
               <Link
                 href="/blog"
               >
-                Artykuły
+                Blog
               </Link>
 
               <button className="primary-button px-5 py-2" onClick={() => { router.push('/kontakt') }}>Skontaktuj się</button>
@@ -143,6 +143,11 @@ export default function Navbar() {
                 className={`text-black/60 anchor ${activeLink === "oferty" ? "text-[#028965]" : ""}`}
               >
                 Oferty
+              </Link>
+              <Link
+                href="/blog"
+              >
+                Blog
               </Link>
           <button className="bg-[#028965] text-white px-4 py-2 rounded-lg font-medium inline-flex items-center justify-center tracking-tight hover:bg-[#028965] transition-colors duration-200">
             Skontaktuj się
