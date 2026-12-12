@@ -795,7 +795,12 @@ a {
 
 .test-page {
   min-height: 100vh;
-  background: #f7f8fa;
+  background-color: #f7f8fa;
+  background-image:
+    radial-gradient(circle, rgba(2, 137, 101, 0.18) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(2, 137, 101, 0.18) 1.5px, transparent 1.5px);
+  background-position: 0 0, 12px 12px;
+  background-size: 24px 24px;
   color: #292d32;
   font-size: 13px;
   padding: 48px 20px 64px;
@@ -813,13 +818,13 @@ a {
 .post-list-head {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: center;
   margin-bottom: 2px;
+  color: #507b6b;
 }
 
 .post-list-head h1 {
   margin: 0;
-  color: #282d31;
   font-size: 24px;
   font-weight: 650;
   letter-spacing: -.5px;
@@ -853,7 +858,7 @@ a {
 }
 
 .post-card-thumb--detail {
-  height: 280px;
+  height: 420px;
 }
 
 .post-card-thumb img {
@@ -864,7 +869,7 @@ a {
 }
 
 .post-card-body {
-  padding: 20px 26px 18px;
+  padding: 28px 36px 24px;
 }
 
 .post-card-meta {
@@ -1081,7 +1086,7 @@ a {
 }
 
 .post-detail {
-  width: min(760px, 100%);
+  width: min(960px, 100%);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1099,7 +1104,7 @@ a {
 
 .post-back {
   color: #507b6b;
-  font-size: 11px;
+  font-size: 22px;
   text-decoration: none;
 }
 

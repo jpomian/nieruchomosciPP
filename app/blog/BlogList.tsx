@@ -14,7 +14,7 @@ export default function BlogList({ blogs }: { blogs: Post[] }) {
       <Navbar2 />
       <div className="post-list">
         <header className="post-list-head">
-          <h1>Informacje ze świata pośrednictwa</h1>
+          <h1>Najnowsze artykuły spod parasola</h1>
         </header>
 
         {blogs.length === 0 ? (
@@ -49,7 +49,13 @@ export default function BlogList({ blogs }: { blogs: Post[] }) {
                 <footer className="post-card-footer">
                   <div className="post-card-footer-row">
                     <span className="post-card-author">
-                      <Image src={'/placeholder-user.jpg'} alt={'Profil'} height={20} width={20} />
+                      <Image
+                        src={"/photo-ela.png"}
+                        alt={"Profil"}
+                        height={16}
+                        width={16}
+                        className="rounded-full object-cover mx-2"
+                      />{" "}
                       {blog.authorId === 1 ? "Ela" : "Ola"}
                     </span>
                     <LikeButton postId={blog.id} initialLikes={blog.likes ?? 0} />

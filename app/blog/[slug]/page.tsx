@@ -6,6 +6,9 @@ import { renderMarkdown } from "@/lib/markdown";
 import { slugify } from "@/lib/slug";
 import { formatDate, isRecent } from "@/lib/date";
 import Image from "next/image";
+import { House, Scroll } from 'lucide-react'
+
+
 
 export const dynamic = "force-dynamic";
 
@@ -33,9 +36,16 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <main className="test-page">
       <div className="post-detail">
-        <Link className="post-back" href="/blog">
-          ← Blogi
-        </Link>
+        <div className="flex flex-row items-center justify-center gap-12 font-bold my-4">
+          <Link className="post-back inline-flex items-center gap-1.5" href="/">
+            <House className="h-4 w-4" />
+            Strona główna
+          </Link>
+          <Link className="post-back inline-flex items-center gap-1.5" href="/blog">
+            <Scroll className="h-4 w-4" />
+            Blogi
+          </Link>
+        </div>
         <article className="post-card">
           {post.thumbnail ? (
             <div className="post-card-thumb post-card-thumb--detail">
@@ -54,13 +64,15 @@ export default async function BlogPostPage({ params }: Props) {
               )}
               <span>{formatDate(post.createdAt)}</span>
               <span className="flex flex-row justify-start">
+                Napisano przez
                 <Image
-                  src={"/placeholder-user.jpg"}
+                  src={"/photo-ela.png"}
                   alt={"Profil"}
-                  height={20}
-                  width={20}
+                  height={16}
+                  width={16}
+                  className="rounded-full object-cover mx-2"
                 />{" "}
-                {post.authorId === 1 ? "Ela" : "Ola"}
+                 {post.authorId === 1 ? "Ela" : "Ola"}
               </span>
             </div>
 
