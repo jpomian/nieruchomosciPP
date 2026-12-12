@@ -29,9 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = await resolvePost(slug);
+  const posts = await getPosts();
+  const post = posts.find((p) => slugify(p.title) === slug);
 
   if (!post) notFound();
+
+  const related = posts.filter((p) => p.id !== post.id).slice(0, 3);
 
   return (
     <main className="test-page">
@@ -90,6 +93,32 @@ export default async function BlogPostPage({ params }: Props) {
             <footer className="post-card-footer"></footer>
           </div>
         </article>
+
+        {related.length > 0 && (
+          <section>
+            <h2 className="text-xl font-semibold text-[#507b6b] mb-4">Czytaj dalej</h2>
+            <div className="flex flex-row gap-4">
+              {related.map((p) => (
+                <Link
+                  key={p.id}
+                  href={`/blog/${slugify(p.title)}`}
+                  className="group flex min-w-0 flex-1 flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm hover:shadow-md transition-shadow"
+                >
+                  {p.thumbnail ? (
+                    <div className="relative h-36 w-full overflow-hidden bg-gray-100">
+                      <img src={p.thumbnail} alt={p.title} className="h-full w-full object-cover" />
+                    </div>
+                  ) : null}
+                  <div className="p-3">
+                    <span className="line-clamp-2 text-sm font-semibold text-gray-800 transition-colors group-hover:text-[#028965]">
+                      {p.title}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   );
